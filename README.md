@@ -1,6 +1,6 @@
 # Harmony Protocol for Node.js
 
-[![npm version](https://badge.fury.io/js/@harmony-protocol/core.svg)](https://www.npmjs.com/package/@harmony-protocol/core)
+[![npm version](https://badge.fury.io/js/harmony-protocol.svg)](https://www.npmjs.com/package/harmony-protocol)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
 
@@ -77,13 +77,13 @@ This library provides a complete TypeScript/JavaScript implementation of the Har
 
 ```bash
 # npm
-npm install @harmony-protocol/core
+npm install harmony-protocol
 
 # yarn
-yarn add @harmony-protocol/core
+yarn add harmony-protocol
 
 # pnpm
-pnpm add @harmony-protocol/core
+pnpm add harmony-protocol
 ```
 
 **Requirements:**
@@ -93,7 +93,7 @@ pnpm add @harmony-protocol/core
 ### 30-Second Quick Start
 
 ```typescript
-import { loadHarmonyEncoding, Message, Conversation, Role } from '@harmony-protocol/core';
+import { loadHarmonyEncoding, Message, Conversation, Role } from 'harmony-protocol';
 
 // 1. Load encoding
 const encoding = loadHarmonyEncoding();
@@ -126,7 +126,7 @@ import {
   Role,
   Channel,
   createSystemContent
-} from '@harmony-protocol/core';
+} from 'harmony-protocol';
 
 const encoding = loadHarmonyEncoding();
 
@@ -153,7 +153,7 @@ const tokens = encoding.renderConversationForCompletion(conversation, Role.ASSIS
 ### 2. Streaming Real-Time Parsing
 
 ```typescript
-import { StreamableParser, loadHarmonyEncoding, Role } from '@harmony-protocol/core';
+import { StreamableParser, loadHarmonyEncoding, Role } from 'harmony-protocol';
 
 const encoding = loadHarmonyEncoding();
 const parser = new StreamableParser(encoding, Role.ASSISTANT);
@@ -196,7 +196,7 @@ import {
   Message,
   Conversation,
   Role
-} from '@harmony-protocol/core';
+} from 'harmony-protocol';
 
 // Create custom tools
 const mathTools = [
@@ -246,7 +246,7 @@ const tokens = encoding.renderConversationForCompletion(conversation, Role.ASSIS
 
 ```typescript
 import OpenAI from 'openai';
-import { loadHarmonyEncoding, Message, Conversation, Role } from '@harmony-protocol/core';
+import { loadHarmonyEncoding, Message, Conversation, Role } from 'harmony-protocol';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const encoding = loadHarmonyEncoding();
@@ -298,7 +298,7 @@ import {
   renderFinalOnly,
   renderSummary,
   renderChannel
-} from '@harmony-protocol/core';
+} from 'harmony-protocol';
 
 // Quick rendering functions
 const textOutput = renderToText(conversation);
@@ -353,7 +353,7 @@ import {
   ParseError,
   RenderError,
   ValidationError
-} from '@harmony-protocol/core';
+} from 'harmony-protocol';
 
 try {
   // Validate conversation before processing
@@ -381,7 +381,7 @@ try {
 ### Streaming Parser
 
 ```typescript
-import { StreamableParser, loadHarmonyEncoding, Role } from '@harmony-protocol/core';
+import { StreamableParser, loadHarmonyEncoding, Role } from 'harmony-protocol';
 
 const encoding = loadHarmonyEncoding('o200k_base');
 const parser = new StreamableParser(encoding, Role.ASSISTANT);
@@ -442,7 +442,7 @@ Channels can be configured as required, and the system automatically handles ana
 ### Custom Tools
 
 ```typescript
-import { createToolDescription } from '@harmony-protocol/core';
+import { createToolDescription } from 'harmony-protocol';
 
 const customTool = createToolDescription(
   'weather',
@@ -592,10 +592,10 @@ npm run format
 **Q: Import errors when using the library**
 ```typescript
 // ❌ This might fail
-import { Message } from '@harmony-protocol/core/dist/message';
+import { Message } from 'harmony-protocol/dist/message';
 
 // ✅ Use this instead
-import { Message } from '@harmony-protocol/core';
+import { Message } from 'harmony-protocol';
 ```
 
 **Q: Tiktoken encoding errors**

@@ -82,6 +82,21 @@ export type {
 // Re-export tiktoken for convenience
 export { get_encoding, Tiktoken } from 'tiktoken';
 
+// Import the classes and functions for default export
+import { Message } from './message.js';
+import { Conversation } from './conversation.js';
+import { HarmonyEncoding, loadHarmonyEncoding } from './encoding.js';
+import { StreamableParser } from './streaming.js';
+import { createSystemContent, createToolDescription, createToolNamespace } from './tools.js';
+import {
+  Role,
+  Channel,
+  ReasoningEffort,
+  HarmonyEncodingName,
+  HARMONY_TOKENS,
+  SPECIAL_TOKENS
+} from './types.js';
+
 /**
  * Default exports for common usage patterns
  */
@@ -120,7 +135,7 @@ export const VERSION = '0.1.0';
  * Library metadata
  */
 export const LIBRARY_INFO = {
-  name: '@harmony-protocol/core',
+  name: 'harmony-protocol',
   version: VERSION,
   description: 'Node.js implementation of OpenAI\'s Harmony response format',
   author: 'Dipankar Sarkar <me@dipankar.name>',

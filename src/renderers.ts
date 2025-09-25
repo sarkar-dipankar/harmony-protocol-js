@@ -407,13 +407,16 @@ export class HarmonyRenderer {
       acc + msg.getTextContent().length, 0
     );
 
+    const usedChannels = Object.values(stats.messagesByChannel).filter(count => count > 0).length;
+
     return {
       ...stats,
       totalWords,
       totalCharacters,
       averageMessageLength: Math.round(totalCharacters / messages.length),
       longestMessage: Math.max(...messages.map(m => m.getTextContent().length)),
-      shortestMessage: Math.min(...messages.map(m => m.getTextContent().length))
+      shortestMessage: Math.min(...messages.map(m => m.getTextContent().length)),
+      totalChannels: usedChannels
     };
   }
 

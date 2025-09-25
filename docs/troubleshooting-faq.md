@@ -18,7 +18,7 @@ Comprehensive guide to solving common issues and frequently asked questions abou
 
 ### Package Not Found
 
-**Error**: `npm ERR! 404 Not Found - GET https://registry.npmjs.org/@harmony-protocol/core`
+**Error**: `npm ERR! 404 Not Found - GET https://registry.npmjs.org/harmony-protocol`
 
 **Solution**: The package may not be published yet. Install from source:
 ```bash
@@ -31,7 +31,7 @@ npm link
 
 Then in your project:
 ```bash
-npm link @harmony-protocol/core
+npm link harmony-protocol
 ```
 
 ### TypeScript Errors During Installation
@@ -85,7 +85,7 @@ mv script.js script.mjs
 
 3. **Or use CommonJS imports**:
 ```javascript
-const { Message, Conversation } = require('@harmony-protocol/core');
+const { Message, Conversation } = require('harmony-protocol');
 ```
 
 ## Runtime Errors
@@ -793,7 +793,7 @@ A: Follow these best practices:
 A: Yes, here's a React example:
 ```typescript
 import { useState, useEffect } from 'react';
-import { Conversation, Message, HarmonyRenderer } from '@harmony-protocol/core';
+import { Conversation, Message, HarmonyRenderer } from 'harmony-protocol';
 
 function ChatComponent() {
   const [conversation, setConversation] = useState(new Conversation());
@@ -858,7 +858,7 @@ console.log('Node version:', process.version);
 console.log('Platform:', process.platform);
 
 // Library information
-import { VERSION, LIBRARY_INFO } from '@harmony-protocol/core';
+import { VERSION, LIBRARY_INFO } from 'harmony-protocol';
 console.log('Harmony version:', VERSION);
 console.log('Library info:', LIBRARY_INFO);
 
@@ -886,7 +886,7 @@ if (!validation.isValid) {
 
 When reporting issues, create a minimal example:
 ```typescript
-import { Message, Conversation, loadHarmonyEncoding } from '@harmony-protocol/core';
+import { Message, Conversation, loadHarmonyEncoding } from 'harmony-protocol';
 
 // Minimal reproduction of the issue
 const conversation = Conversation.fromMessages([

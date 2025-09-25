@@ -401,7 +401,7 @@ import {
   renderToHTML,
   renderFinalOnly,
   renderSummary
-} from '@harmony-protocol/core';
+} from 'harmony-protocol';
 
 // Simple output formats
 const textOutput = renderToText(conversation, {

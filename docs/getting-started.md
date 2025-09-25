@@ -28,7 +28,7 @@ This guide will walk you through everything you need to know to start using the 
 ### Installation
 
 ```bash
-npm install @harmony-protocol/core
+npm install harmony-protocol
 ```
 
 ### Quick Verification
@@ -37,7 +37,7 @@ Create a simple test file to verify the installation:
 
 ```typescript
 // test-harmony.ts
-import { loadHarmonyEncoding, Message, Role } from '@harmony-protocol/core';
+import { loadHarmonyEncoding, Message, Role } from 'harmony-protocol';
 
 const encoding = loadHarmonyEncoding();
 const message = Message.user('Hello, Harmony!');
@@ -98,7 +98,7 @@ Let's build a complete example step by step:
 ### Step 1: Create Messages
 
 ```typescript
-import { Message, Role, createSystemContent } from '@harmony-protocol/core';
+import { Message, Role, createSystemContent } from 'harmony-protocol';
 
 // System message with configuration
 const systemContent = createSystemContent()
@@ -114,7 +114,7 @@ const userMessage = Message.user('What is the capital of France?');
 ### Step 2: Build Conversation
 
 ```typescript
-import { Conversation } from '@harmony-protocol/core';
+import { Conversation } from 'harmony-protocol';
 
 const conversation = Conversation.fromMessages([
   systemMessage,
@@ -131,7 +131,7 @@ if (!validation.isValid) {
 ### Step 3: Render for Model
 
 ```typescript
-import { loadHarmonyEncoding } from '@harmony-protocol/core';
+import { loadHarmonyEncoding } from 'harmony-protocol';
 
 const encoding = loadHarmonyEncoding();
 
@@ -221,7 +221,7 @@ import {
   createSystemContent,
   createBrowserToolNamespace,
   createPythonToolNamespace
-} from '@harmony-protocol/core';
+} from 'harmony-protocol';
 
 const systemContent = createSystemContent()
   .withBrowserTool()     // Web browsing and search
@@ -233,7 +233,7 @@ const systemContent = createSystemContent()
 ### Custom Tools
 
 ```typescript
-import { createToolDescription, createToolNamespace } from '@harmony-protocol/core';
+import { createToolDescription, createToolNamespace } from 'harmony-protocol';
 
 // Define a custom tool
 const weatherTool = createToolDescription(
@@ -276,7 +276,7 @@ For real-time user interfaces, use the streaming parser:
 ### Basic Streaming Setup
 
 ```typescript
-import { StreamableParser, loadHarmonyEncoding, Role } from '@harmony-protocol/core';
+import { StreamableParser, loadHarmonyEncoding, Role } from 'harmony-protocol';
 
 const encoding = loadHarmonyEncoding();
 const parser = new StreamableParser(encoding, Role.ASSISTANT);
@@ -348,7 +348,7 @@ import {
   renderToHTML,
   renderFinalOnly,
   renderSummary
-} from '@harmony-protocol/core';
+} from 'harmony-protocol';
 
 // Simple text output for logs or debugging
 const text = renderToText(conversation, {
@@ -369,7 +369,7 @@ const chatOutput = renderFinalOnly(conversation);
 ### Advanced Custom Rendering
 
 ```typescript
-import { HarmonyRenderer } from '@harmony-protocol/core';
+import { HarmonyRenderer } from 'harmony-protocol';
 
 const renderer = new HarmonyRenderer({
   showChannels: true,
@@ -497,7 +497,7 @@ import {
   createSystemContent,
   HarmonyRenderer,
   loadHarmonyEncoding
-} from '@harmony-protocol/core';
+} from 'harmony-protocol';
 
 class HarmonyChatApp {
   private conversation: Conversation;
@@ -619,7 +619,7 @@ async function analyzeDocument(document: string): Promise<{
 ### Streaming Chat Interface
 
 ```typescript
-import { StreamingRenderer } from '@harmony-protocol/core';
+import { StreamingRenderer } from 'harmony-protocol';
 
 class StreamingChatUI {
   private parser = new StreamableParser(loadHarmonyEncoding(), Role.ASSISTANT);
@@ -844,8 +844,8 @@ if (delta) {
 
 #### Module Import Errors
 
-**Problem**: `Cannot resolve module '@harmony-protocol/core'`
-- Check that the package is installed: `npm list @harmony-protocol/core`
+**Problem**: `Cannot resolve module 'harmony-protocol'`
+- Check that the package is installed: `npm list harmony-protocol`
 - Verify Node.js version ≥ 18.0.0
 - For TypeScript projects, ensure `moduleResolution: "node"` in tsconfig.json
 

@@ -23,7 +23,7 @@ import {
   Role,
   Channel,
   createSystemContent
-} from '@harmony-protocol/core';
+} from 'harmony-protocol';
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
@@ -97,7 +97,7 @@ async function chatWithHarmony(messages: Message[]) {
 ### Basic Streaming
 
 ```typescript
-import { StreamableParser } from '@harmony-protocol/core';
+import { StreamableParser } from 'harmony-protocol';
 
 async function streamHarmonyResponse(userMessage: string) {
   const conversation = Conversation.fromMessages([
@@ -201,7 +201,7 @@ async function streamWithChannels(userMessage: string): Promise<StreamingState> 
 ### Function Calling Preparation
 
 ```typescript
-import { createSystemContent, createToolDescription } from '@harmony-protocol/core';
+import { createSystemContent, createToolDescription } from 'harmony-protocol';
 
 async function setupToolsForOpenAI() {
   // Define tools in Harmony format
@@ -267,7 +267,7 @@ async function callWithTools(userMessage: string) {
 ### Robust Integration
 
 ```typescript
-import { HarmonyError, ParseError, RenderError } from '@harmony-protocol/core';
+import { HarmonyError, ParseError, RenderError } from 'harmony-protocol';
 
 async function robustOpenAIIntegration(userMessage: string) {
   try {

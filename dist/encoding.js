@@ -101,7 +101,8 @@ export class HarmonyEncoding {
      * Parse messages from completion tokens
      */
     parseMessagesFromCompletionTokens(tokens, expectedRole) {
-        const text = this.tokenizer.decode(tokens);
+        const decoded = this.tokenizer.decode(new Uint32Array(tokens));
+        const text = new TextDecoder().decode(decoded);
         return this.parseMessagesFromText(text, expectedRole);
     }
     /**
@@ -221,7 +222,8 @@ export class HarmonyEncoding {
      * Decode tokens to text
      */
     decode(tokens) {
-        return this.tokenizer.decode(tokens);
+        const decoded = this.tokenizer.decode(new Uint32Array(tokens));
+        return new TextDecoder().decode(decoded);
     }
     /**
      * Get special token ID
