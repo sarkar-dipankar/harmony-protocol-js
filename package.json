@@ -1,0 +1,79 @@
+{
+  "name": "@harmony-protocol/core",
+  "version": "0.1.0",
+  "description": "Node.js implementation of OpenAI's Harmony response format for structured conversational AI interactions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "lint": "eslint src --ext .ts,.js",
+    "format": "prettier --write 'src/**/*.{ts,js,json}'",
+    "docs": "typedoc",
+    "example:basic": "node dist/examples/basic-usage.js",
+    "example:streaming": "node dist/examples/streaming-parser.js",
+    "example:tools": "node dist/examples/tool-integration.js",
+    "example:channels": "node dist/examples/channel-management.js",
+    "example:rendering": "node dist/examples/output-rendering.js"
+  },
+  "keywords": [
+    "harmony",
+    "openai",
+    "conversation",
+    "ai",
+    "chatbot",
+    "structured",
+    "protocol",
+    "tokenization",
+    "streaming",
+    "gpt-oss",
+    "tools",
+    "channels"
+  ],
+  "author": "Dipankar Sarkar <me@dipankar.name>",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/terraprompt/harmony-protocol-js.git"
+  },
+  "homepage": "https://github.com/terraprompt/harmony-protocol-js",
+  "dependencies": {
+    "tiktoken": "^1.0.15"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.3.2",
+    "ts-jest": "^29.1.5",
+    "typedoc": "^0.25.13",
+    "typescript": "^5.4.5"
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "extensionsToTreatAsEsm": [".ts"],
+    "globals": {
+      "ts-jest": {
+        "useESM": true
+      }
+    },
+    "testMatch": [
+      "**/__tests__/**/*.ts",
+      "**/?(*.)+(spec|test).ts"
+    ]
+  }
+}
