@@ -64,7 +64,7 @@ export declare const VERSION = "0.1.0";
  * Library metadata
  */
 export declare const LIBRARY_INFO: {
-    readonly name: "harmony-protocol";
+    readonly name: "harmony-protocol-js";
     readonly version: "0.1.0";
     readonly description: "Node.js implementation of OpenAI's Harmony response format";
     readonly author: "Dipankar Sarkar <me@dipankar.name>";

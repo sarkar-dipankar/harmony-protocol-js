@@ -1,6 +1,6 @@
 # Harmony Protocol API Reference
 
-Complete TypeScript API documentation for `harmony-protocol`.
+Complete TypeScript API documentation for `harmony-protocol-js`.
 
 ## Table of Contents
 

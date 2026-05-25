@@ -135,7 +135,7 @@ export const VERSION = '0.1.0';
  * Library metadata
  */
 export const LIBRARY_INFO = {
-  name: 'harmony-protocol',
+  name: 'harmony-protocol-js',
   version: VERSION,
   description: 'Node.js implementation of OpenAI\'s Harmony response format',
   author: 'Dipankar Sarkar <me@dipankar.name>',

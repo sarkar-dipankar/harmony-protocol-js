@@ -60,7 +60,7 @@ import {
   Role,
   Channel,
   createSystemContent
-} from 'harmony-protocol';
+} from 'harmony-protocol-js';
 
 class HarmonyChatUI {
   private encoding: any;
@@ -311,7 +311,7 @@ import {
   Role,
   Channel,
   createSystemContent
-} from 'harmony-protocol';
+} from 'harmony-protocol-js';
 
 interface StreamingMessage {
   id: string;

@@ -23,7 +23,7 @@ import {
   renderToHTML,
   renderFinalOnly,
   renderSummary
-} from 'harmony-protocol';
+} from 'harmony-protocol-js';
 
 // Simple text output
 const text = renderToText(conversation);
@@ -44,7 +44,7 @@ const summary = renderSummary(conversation);
 ### Advanced Rendering
 
 ```typescript
-import { HarmonyRenderer } from 'harmony-protocol';
+import { HarmonyRenderer } from 'harmony-protocol-js';
 
 const renderer = new HarmonyRenderer({
   showChannels: true,
@@ -170,7 +170,7 @@ console.log(`Total channels: ${structured.totalChannels}`);
 ### Rendering Individual Channels
 
 ```typescript
-import { renderChannel, Channel } from 'harmony-protocol';
+import { renderChannel, Channel } from 'harmony-protocol-js';
 
 // Get only analysis content
 const analysisContent = renderChannel(conversation, Channel.ANALYSIS);
@@ -254,7 +254,7 @@ const fullRenderer = new HarmonyRenderer({
 For real-time chat interfaces:
 
 ```typescript
-import { StreamingRenderer } from 'harmony-protocol';
+import { StreamingRenderer } from 'harmony-protocol-js';
 
 const streamingRenderer = new StreamingRenderer({
   showChannels: true,

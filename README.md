@@ -1,10 +1,10 @@
 # Harmony Protocol for Node.js
 
-[![npm version](https://badge.fury.io/js/harmony-protocol.svg)](https://www.npmjs.com/package/harmony-protocol)
+[![npm version](https://badge.fury.io/js/harmony-protocol-js.svg)](https://www.npmjs.com/package/harmony-protocol-js)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
 
-A complete TypeScript/JavaScript implementation of OpenAI's Harmony response format for structured conversational AI interactions. This library provides 100% API compatibility with the [Rust implementation](https://github.com/terraprompt/harmony-protocol), enabling structured conversations, multi-channel outputs, tool integration, and real-time streaming support.
+A complete TypeScript/JavaScript implementation of OpenAI's Harmony response format for structured conversational AI interactions. This library provides 100% API compatibility with the [Rust implementation](https://github.com/terraprompt/harmony-protocol-js), enabling structured conversations, multi-channel outputs, tool integration, and real-time streaming support.
 
 ## ⚠️ **IMPORTANT: This Library Requires an OpenAI-Compatible Model**
 
@@ -77,13 +77,13 @@ This library provides a complete TypeScript/JavaScript implementation of the Har
 
 ```bash
 # npm
-npm install harmony-protocol
+npm install harmony-protocol-js
 
 # yarn
-yarn add harmony-protocol
+yarn add harmony-protocol-js
 
 # pnpm
-pnpm add harmony-protocol
+pnpm add harmony-protocol-js
 ```
 
 **Requirements:**
@@ -93,7 +93,7 @@ pnpm add harmony-protocol
 ### 30-Second Quick Start
 
 ```typescript
-import { loadHarmonyEncoding, Message, Conversation, Role } from 'harmony-protocol';
+import { loadHarmonyEncoding, Message, Conversation, Role } from 'harmony-protocol-js';
 
 // 1. Load encoding
 const encoding = loadHarmonyEncoding();
@@ -126,7 +126,7 @@ import {
   Role,
   Channel,
   createSystemContent
-} from 'harmony-protocol';
+} from 'harmony-protocol-js';
 
 const encoding = loadHarmonyEncoding();
 
@@ -153,7 +153,7 @@ const tokens = encoding.renderConversationForCompletion(conversation, Role.ASSIS
 ### 2. Streaming Real-Time Parsing
 
 ```typescript
-import { StreamableParser, loadHarmonyEncoding, Role } from 'harmony-protocol';
+import { StreamableParser, loadHarmonyEncoding, Role } from 'harmony-protocol-js';
 
 const encoding = loadHarmonyEncoding();
 const parser = new StreamableParser(encoding, Role.ASSISTANT);
@@ -196,7 +196,7 @@ import {
   Message,
   Conversation,
   Role
-} from 'harmony-protocol';
+} from 'harmony-protocol-js';
 
 // Create custom tools
 const mathTools = [
@@ -246,7 +246,7 @@ const tokens = encoding.renderConversationForCompletion(conversation, Role.ASSIS
 
 ```typescript
 import OpenAI from 'openai';
-import { loadHarmonyEncoding, Message, Conversation, Role } from 'harmony-protocol';
+import { loadHarmonyEncoding, Message, Conversation, Role } from 'harmony-protocol-js';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const encoding = loadHarmonyEncoding();
@@ -298,7 +298,7 @@ import {
   renderFinalOnly,
   renderSummary,
   renderChannel
-} from 'harmony-protocol';
+} from 'harmony-protocol-js';
 
 // Quick rendering functions
 const textOutput = renderToText(conversation);
@@ -353,7 +353,7 @@ import {
   ParseError,
   RenderError,
   ValidationError
-} from 'harmony-protocol';
+} from 'harmony-protocol-js';
 
 try {
   // Validate conversation before processing
@@ -381,7 +381,7 @@ try {
 ### Streaming Parser
 
 ```typescript
-import { StreamableParser, loadHarmonyEncoding, Role } from 'harmony-protocol';
+import { StreamableParser, loadHarmonyEncoding, Role } from 'harmony-protocol-js';
 
 const encoding = loadHarmonyEncoding('o200k_base');
 const parser = new StreamableParser(encoding, Role.ASSISTANT);
@@ -442,7 +442,7 @@ Channels can be configured as required, and the system automatically handles ana
 ### Custom Tools
 
 ```typescript
-import { createToolDescription } from 'harmony-protocol';
+import { createToolDescription } from 'harmony-protocol-js';
 
 const customTool = createToolDescription(
   'weather',
@@ -501,8 +501,8 @@ const customTool = createToolDescription(
 
 ```bash
 # Clone and setup
-git clone https://github.com/terraprompt/harmony-protocol-js
-cd harmony-protocol-js
+git clone https://github.com/terraprompt/harmony-protocol-js-js
+cd harmony-protocol-js-js
 npm install && npm run build
 
 # Run individual examples
@@ -592,10 +592,10 @@ npm run format
 **Q: Import errors when using the library**
 ```typescript
 // ❌ This might fail
-import { Message } from 'harmony-protocol/dist/message';
+import { Message } from 'harmony-protocol-js/dist/message';
 
 // ✅ Use this instead
-import { Message } from 'harmony-protocol';
+import { Message } from 'harmony-protocol-js';
 ```
 
 **Q: Tiktoken encoding errors**
@@ -663,8 +663,8 @@ We welcome contributions! Please see our contributing guidelines:
 ### Development Setup
 
 ```bash
-git clone https://github.com/terraprompt/harmony-protocol-js
-cd harmony-protocol-js
+git clone https://github.com/terraprompt/harmony-protocol-js-js
+cd harmony-protocol-js-js
 npm install
 npm run build
 npm test

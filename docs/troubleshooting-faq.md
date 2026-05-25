@@ -18,12 +18,12 @@ Comprehensive guide to solving common issues and frequently asked questions abou
 
 ### Package Not Found
 
-**Error**: `npm ERR! 404 Not Found - GET https://registry.npmjs.org/harmony-protocol`
+**Error**: `npm ERR! 404 Not Found - GET https://registry.npmjs.org/harmony-protocol-js`
 
 **Solution**: The package may not be published yet. Install from source:
 ```bash
-git clone https://github.com/terraprompt/harmony-protocol-js
-cd harmony-protocol-js
+git clone https://github.com/terraprompt/harmony-protocol-js-js
+cd harmony-protocol-js-js
 npm install
 npm run build
 npm link
@@ -31,7 +31,7 @@ npm link
 
 Then in your project:
 ```bash
-npm link harmony-protocol
+npm link harmony-protocol-js
 ```
 
 ### TypeScript Errors During Installation
@@ -85,7 +85,7 @@ mv script.js script.mjs
 
 3. **Or use CommonJS imports**:
 ```javascript
-const { Message, Conversation } = require('harmony-protocol');
+const { Message, Conversation } = require('harmony-protocol-js');
 ```
 
 ## Runtime Errors
@@ -793,7 +793,7 @@ A: Follow these best practices:
 A: Yes, here's a React example:
 ```typescript
 import { useState, useEffect } from 'react';
-import { Conversation, Message, HarmonyRenderer } from 'harmony-protocol';
+import { Conversation, Message, HarmonyRenderer } from 'harmony-protocol-js';
 
 function ChatComponent() {
   const [conversation, setConversation] = useState(new Conversation());
@@ -858,7 +858,7 @@ console.log('Node version:', process.version);
 console.log('Platform:', process.platform);
 
 // Library information
-import { VERSION, LIBRARY_INFO } from 'harmony-protocol';
+import { VERSION, LIBRARY_INFO } from 'harmony-protocol-js';
 console.log('Harmony version:', VERSION);
 console.log('Library info:', LIBRARY_INFO);
 
@@ -886,7 +886,7 @@ if (!validation.isValid) {
 
 When reporting issues, create a minimal example:
 ```typescript
-import { Message, Conversation, loadHarmonyEncoding } from 'harmony-protocol';
+import { Message, Conversation, loadHarmonyEncoding } from 'harmony-protocol-js';
 
 // Minimal reproduction of the issue
 const conversation = Conversation.fromMessages([

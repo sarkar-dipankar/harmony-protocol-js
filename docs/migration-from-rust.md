@@ -1,6 +1,6 @@
 # Migration Guide: Rust to Node.js
 
-This guide helps you migrate from the [Rust Harmony Protocol implementation](https://github.com/terraprompt/harmony-protocol) to the Node.js version.
+This guide helps you migrate from the [Rust Harmony Protocol implementation](https://github.com/terraprompt/harmony-protocol-js) to the Node.js version.
 
 ## Overview
 
@@ -25,24 +25,24 @@ The Node.js implementation provides **100% API compatibility** with the Rust ver
 ```toml
 # Cargo.toml
 [dependencies]
-harmony-protocol = { git = "https://github.com/terraprompt/harmony-protocol" }
+harmony-protocol-js = { git = "https://github.com/terraprompt/harmony-protocol-js" }
 ```
 
 ### Node.js (After)
 
 ```bash
 # Package installation
-npm install harmony-protocol
+npm install harmony-protocol-js
 
 # or with specific version
-npm install harmony-protocol@^0.1.0
+npm install harmony-protocol-js@^0.1.0
 ```
 
 ```json
 // package.json
 {
   "dependencies": {
-    "harmony-protocol": "^0.1.0"
+    "harmony-protocol-js": "^0.1.0"
   }
 }
 ```
@@ -68,7 +68,7 @@ import {
   Message,
   Conversation,
   createSystemContent
-} from 'harmony-protocol';
+} from 'harmony-protocol-js';
 
 // Or CommonJS
 const {
@@ -76,7 +76,7 @@ const {
   Role,
   Message,
   Conversation
-} = require('harmony-protocol');
+} = require('harmony-protocol-js');
 ```
 
 ## Core API Migration
@@ -97,7 +97,7 @@ fn main() -> anyhow::Result<()> {
 #### Node.js (After)
 
 ```typescript
-import { loadHarmonyEncoding, HarmonyEncodingName } from 'harmony-protocol';
+import { loadHarmonyEncoding, HarmonyEncodingName } from 'harmony-protocol-js';
 
 // Using string encoding name
 const encoding = loadHarmonyEncoding('o200k_base');
@@ -127,7 +127,7 @@ let message = Message::from_role_and_content(Role::System, system_content);
 #### Node.js (After)
 
 ```typescript
-import { Role, Message, createSystemContent } from 'harmony-protocol';
+import { Role, Message, createSystemContent } from 'harmony-protocol-js';
 
 const systemContent = createSystemContent()
   .withRequiredChannels(['analysis', 'commentary', 'final'])
@@ -160,7 +160,7 @@ let convo = Conversation::from_messages([
 #### Node.js (After)
 
 ```typescript
-import { Conversation, Message, Role } from 'harmony-protocol';
+import { Conversation, Message, Role } from 'harmony-protocol-js';
 
 const conversation = Conversation.fromMessages([
   Message.fromRoleAndContent(Role.SYSTEM, systemContent),
@@ -229,7 +229,7 @@ match process_conversation() {
 ### Node.js (After)
 
 ```typescript
-import { HarmonyError, ParseError, RenderError } from 'harmony-protocol';
+import { HarmonyError, ParseError, RenderError } from 'harmony-protocol-js';
 
 function processConversation(): Message[] {
   try {
@@ -286,7 +286,7 @@ let messages = parser.into_messages();
 ### Node.js (After)
 
 ```typescript
-import { StreamableParser, Role } from 'harmony-protocol';
+import { StreamableParser, Role } from 'harmony-protocol-js';
 
 const parser = new StreamableParser(encoding, Role.ASSISTANT);
 
@@ -343,7 +343,7 @@ import {
   createToolDescription,
   createToolNamespace,
   createSystemContent
-} from 'harmony-protocol';
+} from 'harmony-protocol-js';
 
 const tools = [
   createToolDescription(
@@ -399,7 +399,7 @@ fn process_message(msg: &MyMessage) -> String {
 ### Node.js (After)
 
 ```typescript
-import { Role, Channel, Content } from 'harmony-protocol';
+import { Role, Channel, Content } from 'harmony-protocol-js';
 
 interface MyMessage {
   role: Role;
@@ -601,9 +601,9 @@ function safeProcessConversation(conversation: Conversation): Message[] {
 
 ```typescript
 // Choose one consistently
-import { Message } from 'harmony-protocol';  // ES modules
+import { Message } from 'harmony-protocol-js';  // ES modules
 // OR
-const { Message } = require('harmony-protocol');  // CommonJS
+const { Message } = require('harmony-protocol-js');  // CommonJS
 ```
 
 ### 2. Optional Parameters
