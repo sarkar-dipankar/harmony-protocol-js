@@ -67,7 +67,7 @@ export declare const LIBRARY_INFO: {
     readonly name: "harmony-protocol-js";
     readonly version: "0.1.0";
     readonly description: "Node.js implementation of OpenAI's Harmony response format";
-    readonly author: "Dipankar Sarkar <me@dipankar.name>";
+    readonly author: "Dipankar Sarkar <25072+dipankar@users.noreply.github.com>";
     readonly license: "Apache-2.0";
     readonly repository: "https://github.com/terraprompt/harmony-protocol-js";
 };

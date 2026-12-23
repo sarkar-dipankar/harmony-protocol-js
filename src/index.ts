@@ -138,7 +138,7 @@ export const LIBRARY_INFO = {
   name: 'harmony-protocol-js',
   version: VERSION,
   description: 'Node.js implementation of OpenAI\'s Harmony response format',
-  author: 'Dipankar Sarkar <me@dipankar.name>',
+  author: 'Dipankar Sarkar <25072+dipankar@users.noreply.github.com>',
   license: 'Apache-2.0',
   repository: 'https://github.com/terraprompt/harmony-protocol-js'
 } as const;
